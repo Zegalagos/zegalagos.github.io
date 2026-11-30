@@ -18,11 +18,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip app
+      - name: Build site (zip + overrides in site/)
         run: |
           unzip -o savings-tracker-pwa.zip -d _unzip
           mkdir -p _site
           cp -r _unzip/savings-tracker-pwa/. _site/
+          if [ -d site ]; then cp -r site/. _site/; fi
           rm -f _site/README.txt
           ls -R _site
       - uses: actions/configure-pages@v5
