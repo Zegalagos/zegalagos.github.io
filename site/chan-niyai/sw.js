@@ -1,5 +1,5 @@
 // Service Worker — แคชตัวแอปไว้ให้เปิดได้แม้ออฟไลน์
-const V = 'chan-niyai-v1';
+const V = 'chan-niyai-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './pdf.min.js', './pdf.worker.min.js'];
 
 self.addEventListener('install', e => {
